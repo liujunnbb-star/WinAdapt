@@ -1,0 +1,4 @@
+interface:
+  display_name: "WinAdapt"
+  short_description: "Translate Unix shell commands to PowerShell for Windows"
+  default_prompt: "Use $win-adapt to translate this Unix shell command or script to PowerShell and flag any Windows-incompatible constructs."

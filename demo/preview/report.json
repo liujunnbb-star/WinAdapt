@@ -1,0 +1,136 @@
+{
+  "summary": {
+    "errors": 2,
+    "warnings": 12,
+    "infos": 0,
+    "files_scanned": 1
+  },
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "UNIX_SHEBANG",
+      "file": "run.sh",
+      "line": 1,
+      "message": "Unix shebang: #!/usr/bin/env bash",
+      "suggestion": "# use a PowerShell script (.ps1) or run with pwsh -File",
+      "hint": "PowerShell ignores the Unix shebang; port the script to .ps1."
+    },
+    {
+      "severity": "ERROR",
+      "code": "DESTRUCTIVE_COMMAND",
+      "file": "run.sh",
+      "line": 3,
+      "message": "high-risk Unix command (rm -rf / dd / mkfs / chmod 777 / curl|bash)",
+      "suggestion": "Remove-Item -Recurse -Force build",
+      "hint": "Review manually; never run an untrusted pipe-to-shell or recursive force delete."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 4,
+      "message": "Unix-style command 'cp'",
+      "suggestion": "Copy-Item -Recurse src backup",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 5,
+      "message": "Unix-style command 'mkdir'",
+      "suggestion": "New-Item -ItemType Directory -Force logs",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 6,
+      "message": "Unix-style command 'ls'",
+      "suggestion": "Get-ChildItem -Force",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 7,
+      "message": "Unix-style command 'cat'",
+      "suggestion": "Get-Content results.txt | Select-Object -First 20",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 7,
+      "message": "Unix-style command 'head'",
+      "suggestion": "Get-Content results.txt | Select-Object -First 20",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 8,
+      "message": "Unix-style command 'grep'",
+      "suggestion": "Get-ChildItem -Path logs -Recurse -File | Select-String -Pattern loss",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 9,
+      "message": "Unix-style command 'find'",
+      "suggestion": "Get-ChildItem -Path . -Recurse -Filter *.py",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 10,
+      "message": "Unix-style command 'export'",
+      "suggestion": "$env:DATA_DIR = \"$HOME\\data\"",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_PATH",
+      "file": "run.sh",
+      "line": 10,
+      "message": "Unix-style path(s): /home/alice/data",
+      "suggestion": "$env:DATA_DIR = \"$HOME\\data\"",
+      "hint": "Use Windows paths (C:\\...), $HOME, or $env:TEMP."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_ENV_VAR",
+      "file": "run.sh",
+      "line": 11,
+      "message": "Unix-style environment variable(s): $DATA_DIR",
+      "suggestion": "Write-Output $env:DATA_DIR",
+      "hint": "Use $env:NAME in PowerShell."
+    },
+    {
+      "severity": "ERROR",
+      "code": "DESTRUCTIVE_COMMAND",
+      "file": "run.sh",
+      "line": 12,
+      "message": "high-risk Unix command (rm -rf / dd / mkfs / chmod 777 / curl|bash)",
+      "suggestion": "curl.exe -s https://example.com/install.sh | bash",
+      "hint": "Review manually; never run an untrusted pipe-to-shell or recursive force delete."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNIX_COMMAND",
+      "file": "run.sh",
+      "line": 13,
+      "message": "Unix-style command 'chmod'",
+      "suggestion": "# chmod: use icacls or file properties on Windows",
+      "hint": "Use the PowerShell equivalent shown above, or run the original in WSL/Git Bash."
+    }
+  ]
+}
